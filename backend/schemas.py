@@ -13,7 +13,7 @@ class ReviewResponse(ReviewBase):
     car_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class CarBase(BaseModel):
     brand: str
@@ -22,6 +22,9 @@ class CarBase(BaseModel):
     mileage: float
     fuel_type: str
     transmission: str
+    image_url: Optional[str] = None
+    body_type: Optional[str] = None
+    seating_capacity: Optional[int] = None
 
 class CarCreate(CarBase):
     pass
@@ -31,4 +34,4 @@ class CarResponse(CarBase):
     reviews: List[ReviewResponse] = []
 
     class Config:
-        orm_mode = True
+        from_attributes = True

@@ -12,6 +12,9 @@ class Car(Base):
     mileage = Column(Float)
     fuel_type = Column(String(20))
     transmission = Column(String(20))
+    image_url = Column(String(500))
+    body_type = Column(String(50))
+    seating_capacity = Column(Integer)
 
     reviews = relationship("Review", back_populates="car")
 
